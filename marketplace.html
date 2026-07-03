@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Soko — MkulimaHub</title>
+<meta name="description" content="Orodha ya mazao yote yanayouzwa moja kwa moja na wakulima wa Tanzania." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+<div id="top"></div>
+
+<section>
+  <p class="eyebrow">Soko / Marketplace</p>
+  <h1 class="hero">ORODHA <span class="accent">HAI.</span></h1>
+  <p class="lead">Mazao yote yanayouzwa sasa hivi — bei za moja kwa moja kutoka kwa wakulima 312+ nchini Tanzania.</p>
+  <form class="search" onsubmit="event.preventDefault();filterListings()">
+    <input id="q" type="text" placeholder="Tafuta kwa jina la zao au mkoa..." oninput="filterListings()" />
+    <span class="badge">[TAFUTA]</span>
+  </form>
+  <div class="cats">
+    <button class="chip active" data-cat="all" onclick="setCat(this)">Zote</button>
+    <button class="chip" data-cat="Iringa" onclick="setCat(this)">Iringa</button>
+    <button class="chip" data-cat="Kilimanjaro" onclick="setCat(this)">Kilimanjaro</button>
+    <button class="chip" data-cat="Mtwara" onclick="setCat(this)">Mtwara</button>
+    <button class="chip" data-cat="Mbeya" onclick="setCat(this)">Mbeya</button>
+    <button class="chip" data-cat="Lindi" onclick="setCat(this)">Lindi</button>
+    <button class="chip" data-cat="Singida" onclick="setCat(this)">Singida</button>
+  </div>
+</section>
+
+<section class="listings">
+  <div class="head"><h3>Orodha Hai</h3><span class="now" id="count">—</span></div>
+  <div id="listings"></div>
+</section>
+
+<div id="bot"></div>
+</div>
+
+<script src="partials.js"></script>
+<script src="listings.js"></script>
+<script>
+  mountLayout('market');
+  let currentCat = 'all';
+  function setCat(el){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    el.classList.add('active');
+    currentCat = el.dataset.cat;
+    filterListings();
+  }
+  function filterListings(){
+    const q = (document.getElementById('q').value||'').toLowerCase();
+    const filtered = LISTINGS.filter(i=>{
+      const matchQ = !q || i.name.toLowerCase().includes(q) || i.region.toLowerCase().includes(q) || i.farm.toLowerCase().includes(q);
+      const matchC = currentCat==='all' || i.region.includes(currentCat);
+      return matchQ && matchC;
+    });
+    renderListings('listings', filtered);
+    document.getElementById('count').textContent = filtered.length + ' LOTS';
+  }
+  filterListings();
+</script>
+</body>
+</html>

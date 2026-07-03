@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Uza Mazao — MkulimaHub</title>
+<meta name="description" content="Sajili kama mkulima na uza mazao yako moja kwa moja bila madalali." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+<div id="top"></div>
+
+<section>
+  <p class="eyebrow">Kwa Wakulima</p>
+  <h1 class="hero">SAJILI. <span class="accent">UZA.</span></h1>
+  <p class="lead">Weka mazao yako kwenye soko la MkulimaHub kwa dakika 3. Sajili ni bure, na utapokea ombi la bei ndani ya masaa 24.</p>
+
+  <form class="stack" onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';this.reset();">
+    <div>
+      <label for="fname">Jina la Mkulima / Shamba</label>
+      <input id="fname" type="text" required placeholder="Kilimo Bora Co-op" />
+    </div>
+    <div>
+      <label for="phone">Nambari ya Simu (M-Pesa/Tigo)</label>
+      <input id="phone" type="tel" required placeholder="+255 7XX XXX XXX" />
+    </div>
+    <div>
+      <label for="region">Mkoa</label>
+      <select id="region" required>
+        <option value="">Chagua mkoa...</option>
+        <option>Iringa</option><option>Kilimanjaro</option><option>Mtwara</option>
+        <option>Mbeya</option><option>Lindi</option><option>Singida</option>
+        <option>Arusha</option><option>Mwanza</option><option>Dodoma</option><option>Tabora</option>
+      </select>
+    </div>
+    <div>
+      <label for="crop">Zao</label>
+      <input id="crop" type="text" required placeholder="Mahindi, Kahawa, Korosho..." />
+    </div>
+    <div>
+      <label for="qty">Kiasi (KG)</label>
+      <input id="qty" type="number" min="1" required placeholder="500" />
+    </div>
+    <div>
+      <label for="price">Bei kwa KG (TSh)</label>
+      <input id="price" type="number" min="1" required placeholder="950" />
+    </div>
+    <div>
+      <label for="notes">Maelezo (hiari)</label>
+      <textarea id="notes" rows="3" placeholder="Daraja, hali ya kuhifadhi, muda wa mavuno..."></textarea>
+    </div>
+    <button type="submit">Tuma Ombi la Usajili →</button>
+    <div id="ok" style="display:none;padding:12px;background:#e8f5e9;border:1px solid #7dd982;font-size:12px;font-family:'JetBrains Mono',monospace">✓ ASANTE. Timu yetu itakupigia simu ndani ya masaa 24.</div>
+  </form>
+</section>
+
+<section class="how">
+  <p class="eyebrow">Faida za Kuuza Nasi</p>
+  <div class="step"><div class="n">01</div><div><h4>BEI BORA</h4><p>Hakuna madalali. Unapata 100% ya bei ya soko moja kwa moja.</p></div></div>
+  <div class="step"><div class="n">02</div><div><h4>MALIPO HARAKA</h4><p>M-Pesa au Tigo Pesa ndani ya masaa 48 baada ya kupokelewa.</p></div></div>
+  <div class="step"><div class="n">03</div><div><h4>USAFIRISHAJI</h4><p>Tunapanga madereva waliothibitishwa kutoka shambani hadi kwa mnunuzi.</p></div></div>
+</section>
+
+<div id="bot"></div>
+</div>
+<script src="partials.js"></script>
+<script>mountLayout('sell');</script>
+</body>
+</html>

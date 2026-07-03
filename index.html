@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MkulimaHub — Soko la Kilimo Tanzania</title>
+<meta name="description" content="Soko la moja kwa moja la mazao Tanzania. Uza na nunua mahindi, kahawa, korosho, mpunga bila madalali." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+<div id="top"></div>
+
+<section>
+  <p class="eyebrow">Est. 2024 · Dar es Salaam</p>
+  <h1 class="hero">UZA MOJA KWA MOJA.<br><span class="accent">NUNUA KWA UHAKIKA.</span></h1>
+  <p class="lead">Mazao ya wakulima wa Tanzania — bila madalali. Bei za wakati halisi, usafirishaji uliohakikiwa, malipo salama kupitia M-Pesa na Tigo Pesa.</p>
+  <form class="search" onsubmit="event.preventDefault();location.href='marketplace.html'">
+    <input type="text" placeholder="Tafuta mahindi, korosho, mifugo, zana..." />
+    <button type="submit" class="badge">[TAFUTA]</button>
+  </form>
+  <div class="cats">
+    <a href="marketplace.html" class="chip active">Mazao</a>
+    <a href="marketplace.html" class="chip">Nafaka</a>
+    <a href="marketplace.html" class="chip">Mifugo</a>
+    <a href="marketplace.html" class="chip">Mbegu</a>
+    <a href="marketplace.html" class="chip">Zana</a>
+    <a href="marketplace.html" class="chip">Mbolea</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="s"><div class="k">1,248</div><div class="v">LOTS HAI</div></div>
+  <div class="s"><div class="k">312</div><div class="v">WAKULIMA</div></div>
+  <div class="s"><div class="k">26</div><div class="v">MIKOA</div></div>
+</div>
+
+<section class="listings">
+  <div class="head"><h3>Orodha Hai / Active Listings</h3><span class="now">SASA HIVI</span></div>
+  <div id="listings"></div>
+  <div class="more"><a href="marketplace.html" class="btn-ghost" style="display:block;text-align:center">Ona Lots Zote →</a></div>
+</section>
+
+<section class="how">
+  <p class="eyebrow">Jinsi Inavyofanya Kazi</p>
+  <h3>KUTOKA SHAMBANI HADI SOKONI. <span class="accent">BILA MDALALI.</span></h3>
+  <div class="step"><div class="n">01</div><div><h4>ORODHESHA MAZAO</h4><p>Mkulima anaweka mazao na bei ya moja kwa moja kutoka shambani.</p></div></div>
+  <div class="step"><div class="n">02</div><div><h4>MNUNUZI ANAOMBA</h4><p>Wanunuzi wa mikoa yote wanaomba bei au wananunua moja kwa moja.</p></div></div>
+  <div class="step"><div class="n">03</div><div><h4>MALIPO SALAMA</h4><p>M-Pesa au Tigo Pesa — escrow inashikilia mpaka mazao yamefika.</p></div></div>
+  <div class="step"><div class="n">04</div><div><h4>USAFIRISHAJI</h4><p>Mtandao wa madereva waliothibitishwa — Dar, Arusha, Mwanza, Mbeya.</p></div></div>
+</section>
+
+<section class="producers">
+  <div class="cap">Wazalishaji Waliothibitishwa</div>
+  <div class="pgrid">
+    <div class="p"><div class="circle"><span class="code">K.B.C.</span></div><div class="nm">KILIMO BORA</div></div>
+    <div class="p hi"><div class="circle"><span class="code">M.H.G.</span></div><div class="nm">MBINGA HIGHLAND</div></div>
+    <div class="p"><div class="circle"><span class="code">M.C.U.</span></div><div class="nm">MTWARA UNION</div></div>
+    <div class="p"><div class="circle"><span class="code">S.O.L.</span></div><div class="nm">SINGIDA OIL</div></div>
+  </div>
+</section>
+
+<section class="cta">
+  <p class="eye">Kwa Wakulima</p>
+  <h3>UZA MAZAO YAKO<br>MOJA KWA MOJA.</h3>
+  <p>Jiunge na wakulima 312+ wanaouza bila madalali. Sajili ni bure.</p>
+  <a href="sell.html"><button type="button">Sajili kama Mkulima →</button></a>
+</section>
+
+<div id="bot"></div>
+</div>
+
+<script src="partials.js"></script>
+<script src="listings.js"></script>
+<script>
+  mountLayout('home');
+  renderListings('listings', LISTINGS);
+</script>
+</body>
+</html>

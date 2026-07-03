@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Wasiliana — MkulimaHub</title>
+<meta name="description" content="Wasiliana na timu ya MkulimaHub Dar es Salaam." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+<div id="top"></div>
+
+<section>
+  <p class="eyebrow">Wasiliana Nasi</p>
+  <h1 class="hero">TUKO <span class="accent">HAPA.</span></h1>
+  <p class="lead">Una swali kuhusu jukwaa, usajili, au malipo? Tuandikie ujumbe au tupigie simu moja kwa moja.</p>
+
+  <form class="stack" onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';this.reset();">
+    <div><label for="n">Jina Lako</label><input id="n" required /></div>
+    <div><label for="e">Barua Pepe</label><input id="e" type="email" required /></div>
+    <div><label for="m">Ujumbe</label><textarea id="m" rows="5" required></textarea></div>
+    <button type="submit">Tuma Ujumbe →</button>
+    <div id="ok" style="display:none;padding:12px;background:#e8f5e9;border:1px solid #7dd982;font-size:12px;font-family:'JetBrains Mono',monospace">✓ ASANTE. Tutakujibu ndani ya masaa 24.</div>
+  </form>
+</section>
+
+<section class="about-block">
+  <p class="eyebrow">Anwani</p>
+  <h2>DAR ES SALAAM.</h2>
+  <div class="values">
+    <div class="v"><div class="n">OFISI</div><h4>MSASANI</h4><p>Msasani Peninsula, Dar es Salaam, Tanzania</p></div>
+    <div class="v"><div class="n">SIMU</div><h4>+255 22 000 0000</h4><p>Jumatatu — Ijumaa, 08:00 — 18:00 EAT</p></div>
+    <div class="v"><div class="n">BARUA</div><h4>habari@mkulimahub.tz</h4><p>Tunajibu ndani ya masaa 24</p></div>
+    <div class="v"><div class="n">WHATSAPP</div><h4>+255 7XX XXX XXX</h4><p>Msaada wa haraka kwa wakulima</p></div>
+  </div>
+</section>
+
+<div id="bot"></div>
+</div>
+<script src="partials.js"></script>
+<script>mountLayout('contact');</script>
+</body>
+</html>
